@@ -1,0 +1,110 @@
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">ShopEase</div>
+
+  <div class="search-box">
+    <input type="text" placeholder="Search products..." [formControl]="searchControl">
+    <button (click)="search()">🔍</button>
+  </div>
+
+  <div class="nav-links">
+    <a routerLink="/">Home</a>
+    <a href="#" (click)="goToCart(); $event.preventDefault()">Cart</a>
+    <a href="#" (click)="goToOrders(); $event.preventDefault()">Orders</a>
+    <a href="#" (click)="goToProfile(); $event.preventDefault()">Profile</a>
+    
+
+    <button class="login-btn" *ngIf="!isLoggedIn" routerLink="/auth/login">Login</button>
+    <button class="login-btn" *ngIf="isLoggedIn" (click)="logout()">Logout</button>
+    <button class="register-btn" *ngIf="!isLoggedIn" routerLink="/auth/register">Register</button>
+
+    
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Shop Smart. Shop Easy.</h1>
+    <p>Discover trending products at unbeatable prices</p>
+    <button class="shop-btn" routerLink="/auth/login">Start Shopping</button>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <input 
+  type="number" 
+  placeholder="Min Price" 
+  [(ngModel)]="minPrice" 
+  class="price-input"
+/>
+
+  <input 
+  type="number" 
+  placeholder="Max Price" 
+  [(ngModel)]="maxPrice" 
+  class="price-input"
+/>
+
+<select [(ngModel)]="selectedType" >
+  <option value="">All Types</option>
+  <option *ngFor="let t of types" [value]="t.id">{{t.name}}</option>
+</select>
+
+<select [(ngModel)]="selectedCategory">
+  <option value="">All Categories</option>
+  <option *ngFor="let c of categories" [value]="c.id">{{c.name}}</option>
+</select>
+
+<select [(ngModel)]="selectedSubCategory">
+  <option value="">All SubCategories</option>
+  <option *ngFor="let s of subcategories" [value]="s.id">{{s.name}}</option>
+</select>
+
+  <button (click)="search()">Apply Filters</button>
+</div>
+
+<!-- PRODUCTS -->
+<div class="container">
+  <h2 class="section-title">Featured Products</h2>
+
+  <div class="grid">
+    <div class="card" *ngFor="let p of products">
+      <div class="img-box">
+        <img [src]="'http://localhost:3000' + p.image" />
+      </div>
+
+      <div class="card-body">
+        <h3>{{p.name}}</h3>
+        <p class="price">₹{{p.price}}</p>
+
+        <div class="buttons">
+          <button class="view-btn" (click)="view(p.id)">View</button>
+         <button 
+  class="cart-btn"
+  [ngClass]="{ 'out-of-stock': p.stock === 0 }"
+  (click)="addToCart(p.id)"
+  [disabled]="p.stock === 0">
+  
+  {{ p.stock === 0 ? 'Out of Stock' : 'Add to Cart' }}
+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pagination">
+
+  <button (click)="prevPage()" [disabled]="page === 1">
+    ⬅ Prev
+  </button>
+
+  <span>Page {{page}}</span>
+
+  <button (click)="nextPage()" [disabled]="page * limit >= total">
+    Next ➡
+  </button>
+
+</div>

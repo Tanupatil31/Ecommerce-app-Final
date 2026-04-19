@@ -1,0 +1,99 @@
+<div class="product-page">
+
+  <div class="category-box">
+
+  <h2>Manage Categories</h2>
+
+  <!-- TYPE -->
+  <div class="row">
+    <input placeholder="New Type" [(ngModel)]="typeName">
+    <button (click)="addType()">Add Type</button>
+  </div>
+
+  <!-- CATEGORY -->
+  <div class="row">
+    <input placeholder="New Category" [(ngModel)]="categoryName">
+
+    <select [(ngModel)]="selectedTypeForCategory">
+      <option value="">Select Type</option>
+      <option *ngFor="let t of types" [value]="t.id">{{t.name}}</option>
+    </select>
+
+    <button (click)="addCategory()">Add Category</button>
+  </div>
+
+  <!-- SUBCATEGORY -->
+  <div class="row">
+    <input placeholder="New SubCategory" [(ngModel)]="subName">
+
+    <select [(ngModel)]="selectedCategoryForSub">
+      <option value="">Select Category</option>
+      <option *ngFor="let c of categories" [value]="c.id">{{c.name}}</option>
+    </select>
+
+    <button (click)="addSubCategory()">Add SubCategory</button>
+  </div>
+
+</div>
+
+  <!-- FORM -->
+  <div class="form-box">
+
+  <h2>{{ editMode ? 'Update Product' : 'Add Product' }}</h2>
+
+ <input placeholder="Name" [(ngModel)]="name">
+<span class="error" *ngIf="errors.name">{{errors.name}}</span>
+<input placeholder="Description" [(ngModel)]="description">
+<span class="error" *ngIf="errors.description">{{errors.description}}</span>
+
+<input type="number" placeholder="Price" [(ngModel)]="price">
+<span class="error" *ngIf="errors.price">{{errors.price}}</span>
+
+<input type="number" placeholder="Stock" [(ngModel)]="stock">
+<span class="error" *ngIf="errors.stock">{{errors.stock}}</span>
+
+
+  <select [(ngModel)]="selectedType" (change)="onTypeChange()">
+    <option value="">Select Type</option>
+    <option *ngFor="let t of types" [value]="t.id">{{t.name}}</option>
+  </select>
+
+  <select [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
+    <option value="">Select Category</option>
+    <option *ngFor="let c of filteredCategories" [value]="c.id">{{c.name}}</option>
+  </select>
+
+  <select [(ngModel)]="subCategoryId">
+  <option value="">Select SubCategory</option>
+  <option *ngFor="let s of filteredSubCategories" [value]="s.id">{{s.name}}</option>
+</select>
+<span class="error" *ngIf="errors.subCategory">{{errors.subCategory}}</span>
+
+  <img *ngIf="editMode" [src]="'http://localhost:3000' + existingImage" class="preview">
+
+ <input type="file" (change)="onFileChange($event)">
+<span class="error" *ngIf="errors.image">{{errors.image}}</span>
+
+  <button *ngIf="!editMode" (click)="addProduct()">Add Product</button>
+  <button *ngIf="editMode" (click)="updateProduct()">Update Product</button>
+  <button *ngIf="editMode" class="cancel" (click)="resetForm()">Cancel</button>
+
+</div>
+  <!-- PRODUCT LIST -->
+  <div class="grid">
+    <div class="card" *ngFor="let p of products">
+      
+      <img [src]="'http://localhost:3000' + p.image">
+
+      <h3>{{p.name}}</h3>
+      <p>₹{{p.price}}</p>
+      <p>Stock: {{p.stock}}</p>
+
+      <div class="actions">
+        <button (click)="edit(p)">Edit</button>
+        <button class="delete" (click)="delete(p.id)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+</div>

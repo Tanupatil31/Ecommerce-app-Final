@@ -1,0 +1,45 @@
+<div class="container">
+
+  <h1>Manage Users</h1>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Email</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    <tr *ngFor="let u of users">
+      <td>{{u.id}}</td>
+      <td>{{u.email}}</td>
+      
+
+      <td>
+  <span 
+    class="status" 
+    [ngClass]="u.isLocked ? 'locked' : 'active'">
+    {{u.isLocked ? 'Locked' : 'Active'}}
+  </span>
+</td>
+
+<td>
+  <button 
+    class="lock"
+    *ngIf="!u.isLocked" 
+    (click)="lock(u.id)">
+    🔒 Lock
+  </button>
+
+  <button 
+    class="unlock"
+    *ngIf="u.isLocked" 
+    (click)="unlock(u.id)">
+    🔓 Unlock
+  </button>
+</td>
+    </tr>
+
+  </table>
+
+</div>

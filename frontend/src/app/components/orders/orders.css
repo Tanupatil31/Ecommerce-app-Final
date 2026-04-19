@@ -1,0 +1,159 @@
+/* PAGE */
+.orders-container {
+  width: 85%;
+  margin: auto;
+  padding: 40px 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.title {
+  text-align: center;
+  color: #4a6cf7;
+  margin-bottom: 40px;
+  font-size: 32px;
+}
+
+/* CARD */
+.order-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.order-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* HEADER */
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left .date {
+  font-size: 14px;
+  color: #888;
+}
+
+.left .total {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff7a18;
+}
+
+/* RIGHT SIDE */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* STATUS BADGE */
+.status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status.delivered {
+  background: #e6f9f0;
+  color: #1abc9c;
+}
+
+/* BUTTON */
+.view-btn {
+  background: linear-gradient(45deg, #4a6cf7, #6a82fb);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(74,108,247,0.4);
+}
+
+/* DETAILS ANIMATION */
+.order-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.order-details.open {
+  max-height: 500px;
+  margin-top: 20px;
+}
+
+/* EXTRA INFO */
+.order-extra {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* ITEMS */
+.order-items .item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f9f9ff;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+.order-items .item:hover {
+  background: #eef1ff;
+}
+
+/* IMAGE */
+.item img {
+  width: 65px;
+  height: 65px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* ITEM INFO */
+.item .info {
+  flex: 1;
+  margin-left: 15px;
+}
+
+.item h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.item p {
+  margin: 3px 0;
+  font-size: 13px;
+  color: #777;
+}
+
+/* PRICE */
+.price {
+  font-weight: bold;
+  color: #ff7a18;
+}
+
+/* EMPTY */
+.empty {
+  text-align: center;
+  margin-top: 80px;
+  color: #999;
+}

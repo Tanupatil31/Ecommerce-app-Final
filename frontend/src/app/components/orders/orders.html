@@ -1,0 +1,60 @@
+<div class="orders-container">
+
+  <h1 class="title"> My Orders</h1>
+
+  <div *ngIf="orders.length === 0" class="empty">
+    <h2>No orders yet </h2>
+  </div>
+
+  <div class="order-card" *ngFor="let order of orders">
+
+  
+    <div class="order-header">
+
+      <div class="left">
+        <p class="date">{{ order.date | date:'mediumDate' }}</p>
+        <p class="total">₹{{ order.total }}</p>
+      </div>
+
+      <div class="right">
+        <span class="status delivered">Delivered</span>
+
+        <button class="view-btn" (click)="toggleDetails(order.id)">
+          {{ expandedOrderId === order.id ? '▲ Hide' : '▼ View' }}
+        </button>
+      </div>
+
+    </div>
+
+   
+    <div 
+      class="order-details"
+      [class.open]="expandedOrderId === order.id">
+
+      <div class="order-extra">
+        <p><strong>Order ID:</strong> {{ order.id }}</p>
+        <p><strong>Payment:</strong> {{ order.paymentMethod }}</p>
+      </div>
+
+      <div class="order-items">
+        <div class="item" *ngFor="let item of order.items">
+
+          <img [src]="'http://localhost:3000' + item.product.image" />
+
+          <div class="info">
+            <h3>{{ item.product.name }}</h3>
+            <p>Qty: {{ item.quantity }}</p>
+          </div>
+
+          <p class="price">
+            ₹{{ item.price * item.quantity }}
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

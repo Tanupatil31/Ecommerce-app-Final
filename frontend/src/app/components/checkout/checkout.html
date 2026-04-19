@@ -1,0 +1,54 @@
+<div class="checkout-container" *ngIf="cart">
+
+  <h1> Checkout</h1>
+
+  <!-- EMPTY CART -->
+  <div *ngIf="cart.items.length === 0">
+    <h2 style="text-align:center;">🛒 Your cart is empty</h2>
+  </div>
+
+  <!-- ITEMS -->
+  <div class="items" *ngIf="cart.items.length > 0">
+
+    <div class="item" *ngFor="let item of cart.items">
+      <img [src]="'http://localhost:3000' + item.product.image" />
+
+      <div class="info">
+        <h3>{{ item.product.name }}</h3>
+        <p>Qty: {{ item.quantity }}</p>
+      </div>
+
+      <div class="price">
+        ₹{{ item.product.price * item.quantity }}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="payment">
+    <h2>Select Payment Method</h2>
+
+    <label>
+      <input type="radio" value="COD" [(ngModel)]="paymentMethod">
+      Cash on Delivery
+    </label>
+
+    <label>
+      <input type="radio" value="Card" [(ngModel)]="paymentMethod">
+      Card
+    </label>
+
+    <label>
+      <input type="radio" value="UPI" [(ngModel)]="paymentMethod">
+      UPI
+    </label>
+  </div>
+
+  <!-- TOTAL -->
+  <div class="summary">
+    <h2>Total: ₹{{ total }}</h2>
+    <button (click)="placeOrder()">Place Order</button>
+  </div>
+
+</div>

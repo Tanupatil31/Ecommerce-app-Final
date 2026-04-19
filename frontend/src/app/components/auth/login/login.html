@@ -1,0 +1,52 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Welcome Back </h2>
+    <p class="subtitle">Login to continue shopping</p>
+
+    <!-- EMAIL -->
+    <input 
+      type="email" 
+      placeholder="Email" 
+      [(ngModel)]="email"
+      name="email"
+      required
+      email
+      #emailRef="ngModel">
+
+    <div class="error" *ngIf="emailRef.invalid && emailRef.touched">
+      Enter valid email
+    </div>
+
+    <!-- PASSWORD -->
+    <input 
+      type="password" 
+      placeholder="Password" 
+      [(ngModel)]="password"
+      name="password"
+      required
+      minlength="6"
+      #passRef="ngModel">
+
+    <div class="error" *ngIf="passRef.invalid && passRef.touched">
+      Password must be at least 6 characters
+    </div>
+
+    <!-- BUTTON -->
+    <button 
+      (click)="login()" 
+      [disabled]="emailRef.invalid || passRef.invalid">
+      Login
+    </button>
+
+    <p class="switch">
+      Don't have an account?
+      <a routerLink="/auth/register">Register</a>
+    </p>
+
+    <p class="switch">
+      Forgot Password?
+      <a routerLink="/auth/forgot">Click here</a>
+    </p>
+
+  </div>
+</div>

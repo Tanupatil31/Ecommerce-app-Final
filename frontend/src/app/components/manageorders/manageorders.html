@@ -1,0 +1,46 @@
+<div class="order" *ngFor="let o of orders">
+
+  <div class="header">
+    <p><b>User:</b> {{o.user.email}}</p>
+    <p><b>Total:</b> ₹{{o.total}}</p>
+    <p><b>Payment:</b> {{o.paymentMethod}}</p>
+
+    <button (click)="viewOrder(o.id)">
+      {{ selectedOrderId === o.id ? 'Hide Details' : 'View Details' }}
+    </button>
+  </div>
+
+  <div class="items">
+    <div *ngFor="let i of o.items">
+      {{i.product.name}} (x{{i.quantity}})
+    </div>
+  </div>
+
+ 
+  <div *ngIf="selectedOrderId === o.id" class="details-box">
+
+    <!-- LOADING -->
+    <div *ngIf="!selectedOrder">
+       Loading details...
+    </div>
+
+    <!-- DATA -->
+    <div *ngIf="selectedOrder">
+
+      <h3>Order Details</h3>
+
+      <p><b>Order ID:</b> {{selectedOrder.id}}</p>
+      <p><b>User:</b> {{selectedOrder.user.email}}</p>
+      <p><b>Total:</b> ₹{{selectedOrder.total}}</p>
+      <p><b>Payment:</b> {{selectedOrder.paymentMethod}}</p>
+
+      <h4>Items:</h4>
+      <div *ngFor="let item of selectedOrder.items">
+        {{item.product.name}} | Qty: {{item.quantity}} | ₹{{item.product.price}}
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

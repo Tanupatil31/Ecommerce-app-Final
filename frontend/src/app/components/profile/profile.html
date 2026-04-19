@@ -1,0 +1,61 @@
+<div class="profile-container">
+
+  <h1> My Profile</h1>
+
+  <!-- EDIT PROFILE -->
+  <div class="card">
+    <h2>Edit Profile</h2>
+
+    <!-- NAME -->
+    <input 
+      type="text"
+      [(ngModel)]="name"
+      (blur)="validateField('name')"
+      [class.error-border]="errors.name"
+      placeholder="Name"
+    />
+    <span class="error" *ngIf="errors.name">{{errors.name}}</span>
+
+    <!-- EMAIL -->
+    <input 
+      type="email"
+      [(ngModel)]="email"
+      (blur)="validateField('email')"
+      [class.error-border]="errors.email"
+      placeholder="Email"
+    />
+    <span class="error" *ngIf="errors.email">{{errors.email}}</span>
+
+    <button (click)="updateProfile()">Update Profile</button>
+  </div>
+
+  <!-- CHANGE PASSWORD -->
+  <div class="card">
+    <h2>Change Password</h2>
+
+    <input 
+      type="password"
+      [(ngModel)]="currentPassword"
+      (blur)="validateField('currentPassword')"
+      [class.error-border]="errors.currentPassword"
+      placeholder="Current Password"
+    />
+    <span class="error" *ngIf="errors.currentPassword">
+      {{errors.currentPassword}}
+    </span>
+
+    <input 
+      type="password"
+      [(ngModel)]="newPassword"
+      (blur)="validateField('newPassword')"
+      [class.error-border]="errors.newPassword"
+      placeholder="New Password"
+    />
+    <span class="error" *ngIf="errors.newPassword">
+      {{errors.newPassword}}
+    </span>
+
+    <button (click)="changePassword()">Change Password</button>
+  </div>
+
+</div>

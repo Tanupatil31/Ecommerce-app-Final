@@ -1,0 +1,49 @@
+<div class="auth-card">
+
+  <!-- Title -->
+  <h2> Forgot Password</h2>
+  <p style="font-size: 13px; opacity: 0.8;">Reset your password in 3 easy steps</p>
+
+ 
+  <div style="margin: 15px 0; font-size: 13px;">
+    Step {{step}} of 3
+  </div>
+
+  <!-- STEP 1 -->
+  <div *ngIf="step === 1">
+    <input 
+      type="email"
+      placeholder="Enter your email" 
+      [(ngModel)]="email">
+
+    <button (click)="requestCode()">Get Code</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div *ngIf="step === 2">
+
+ 
+  <p class="timer">
+  {{ getMinutes() }}:
+  {{ getSeconds() < 10 ? '0' + getSeconds() : getSeconds() }}
+</p>
+
+  <input 
+    placeholder="Enter 6-digit code" 
+    [(ngModel)]="code">
+
+  <button (click)="verify()">Verify Code</button>
+  <button (click)="requestCode()">Resend Code</button>
+
+</div>
+  <!-- STEP 3 -->
+  <div *ngIf="step === 3">
+    <input 
+      type="password" 
+      placeholder="Enter new password" 
+      [(ngModel)]="newPassword">
+
+    <button (click)="reset()">Reset Password</button>
+  </div>
+
+</div>

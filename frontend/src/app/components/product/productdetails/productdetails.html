@@ -1,0 +1,66 @@
+<div class="details-container" *ngIf="product">
+
+  <!-- IMAGE -->
+  <div class="image-box">
+
+   
+    <span class="stock-badge" *ngIf="product.stock === 0">
+      Out of Stock
+    </span>
+
+    <img [src]="'http://localhost:3000' + product.image" />
+  </div>
+
+  <!-- INFO -->
+  <div class="info">
+
+    <h1>{{product.name}}</h1>
+
+  
+    <p class="taxonomy">
+      {{product.subCategory?.category?.type?.name}} 
+      > {{product.subCategory?.category?.name}} 
+      > {{product.subCategory?.name}}
+    </p>
+
+    <p class="desc">{{product.description}}</p>
+
+    <h2 class="price">₹{{product.price}}</h2>
+
+   
+    <p class="stock" *ngIf="product.stock > 0">
+      In Stock 
+    </p>
+    <p class="stock out" *ngIf="product.stock === 0">
+      Currently unavailable
+    </p>
+
+   
+    <div class="buttons">
+
+     
+      <button 
+        class="cart-btn"
+        [ngClass]="{ 'out-btn': product.stock === 0 }"
+        [disabled]="product.stock === 0"
+        *ngIf="isLoggedIn"
+        (click)="addToCart()">
+        
+        {{ product.stock === 0 ? 'Out of Stock' : '🛒 Add to Cart' }}
+      </button>
+
+      
+      <button class="disabled" *ngIf="!isLoggedIn">
+         Login to Buy
+      </button>
+
+    
+      <button class="share-btn" (click)="share()">
+         Share
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,106 @@
+
+.container {
+  padding: 30px;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+  font-weight: 700;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* HEADER */
+th {
+  background: linear-gradient(135deg, #4a6cf7, #6f8cff);
+  color: white;
+  padding: 14px;
+  text-align: left;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+
+td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #444;
+}
+
+
+tr:hover {
+  background: #f9faff;
+  transition: 0.3s;
+}
+
+
+.status {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.active {
+  background: #e6f9f0;
+  color: #2ecc71;
+}
+
+
+.locked {
+  background: #ffe6e6;
+  color: #e74c3c;
+}
+
+
+button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-weight: 600;
+}
+
+
+button.lock {
+  background: linear-gradient(135deg, #ff4b2b, #ff6a6a);
+  color: white;
+}
+
+button.lock:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(255, 75, 43, 0.4);
+}
+
+
+button.unlock {
+  background: linear-gradient(135deg, #2ecc71, #58d68d);
+  color: white;
+}
+
+button.unlock:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(46, 204, 113, 0.4);
+}
+
+
+button:active {
+  transform: scale(0.95);
+}
